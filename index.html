@@ -8,11 +8,11 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="has-photo">
-<div id="bg"></div>
+<div id="bg"><div class="bgslide on" style="background-image:url(photo.jpg)"></div><div class="bgslide" style="background-image:url(photo2.jpg)"></div></div>
 <div id="garden"></div>
 
 <div class="layout">
-<aside class="portrait"><img src="photo.jpg" alt=""></aside>
+<aside class="portrait"><img class="on" src="photo.jpg" alt=""><img src="photo2.jpg" alt=""></aside>
 <main>
   <h1 id="greeting"></h1>
   <section class="card">
@@ -51,5 +51,6 @@
 </div>
 
 <script src="script.js"></script>
+<script src="slideshow.js"></script>
 </body>
 </html>

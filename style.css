@@ -37,14 +37,18 @@ h2{font-family:'Playfair Display',serif;margin:0 0 16px}
 @media (prefers-reduced-motion:reduce){.petal,.bloom,.heart{animation-duration:.01s}}
 #saved span{white-space:pre-line;line-height:1.6}
 
-#bg{position:fixed;inset:-30px;background:url(photo.jpg) center 30%/cover no-repeat;filter:blur(22px);z-index:0}
+#bg{position:fixed;inset:-30px;filter:blur(22px);z-index:0}
+.bgslide{position:absolute;inset:0;background:center 30%/cover no-repeat;opacity:0;transition:opacity 1.5s}
+.bgslide.on{opacity:1}
 #bg::after{content:"";position:absolute;inset:0;background:rgba(59,31,43,.3);opacity:0}
 body.has-photo #bg::after{opacity:1}
 body.has-photo h1{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.6)}
 
 .layout{max-width:1100px;margin:0 auto;padding:20px;display:flex;flex-direction:column;gap:24px;position:relative;z-index:2}
 .portrait{border-radius:28px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.35);aspect-ratio:3/4;max-height:75vh;margin:0 auto;width:100%;max-width:420px}
-.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block}
+.portrait{position:relative}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;transition:opacity 1.5s}
+.portrait img.on{opacity:1}
 @media (min-width:900px){
   .layout{flex-direction:row;align-items:flex-start;gap:40px;padding:24px}
   .portrait{flex:0 0 400px;position:sticky;top:24px;height:calc(100vh - 48px);max-height:none;aspect-ratio:auto;margin:0}
